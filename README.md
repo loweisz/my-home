@@ -22,4 +22,4 @@ Then open http://localhost:3000.
 
 Pushes to `master` deploy to production on Netlify; pull requests get a deploy preview. Build settings live in `netlify.toml`.
 
-Optional environment variable: `NEXT_PUBLIC_CF_BEACON_TOKEN` for Cloudflare Web Analytics (production builds only).
+Cloudflare Web Analytics loads in production builds only. Its site token is set in `app/layout.tsx`; the `NEXT_PUBLIC_CF_BEACON_TOKEN` environment variable overrides it.

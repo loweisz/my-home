@@ -26,10 +26,14 @@ export const metadata: Metadata = {
   },
 };
 
-// Cloudflare Web Analytics: set the site token in the hosting env. Skipped in `next dev`, where
-// Cloudflare rejects localhost reports (CORS); a local `next build && next start` still loads it.
+// Cloudflare Web Analytics site token. Not a secret: it is public in every page's HTML anyway.
+// NEXT_PUBLIC_CF_BEACON_TOKEN overrides it. Skipped in `next dev`, where Cloudflare rejects
+// localhost reports (CORS); a local `next build && next start` still loads it.
+const CF_BEACON_TOKEN = '1edc93cd3c4e4e6081eb2dbe7d374fe6';
 const cfBeaconToken =
-  process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_CF_BEACON_TOKEN : undefined;
+  process.env.NODE_ENV === 'production'
+    ? process.env.NEXT_PUBLIC_CF_BEACON_TOKEN || CF_BEACON_TOKEN
+    : undefined;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
