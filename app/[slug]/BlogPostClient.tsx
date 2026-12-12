@@ -96,6 +96,7 @@ const DataText = styled.div`
     > p { margin: 0; }
   }
   img { max-width: 100%; }
+  .post-media { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 
   /* Inline code */
   :not(pre) > code {
