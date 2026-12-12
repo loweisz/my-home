@@ -1,0 +1,8 @@
+# Netlify picks up Next.js automatically (OpenNext adapter); these settings pin the rest.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 needs Node 20.9+
+  NODE_VERSION = "22"

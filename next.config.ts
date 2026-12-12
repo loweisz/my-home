@@ -1,0 +1,26 @@
+import type { NextConfig } from "next";
+import fs from "fs";
+import path from "path";
+
+// Posts live at their Gatsby URLs (/<slug>); /blog/<slug> redirects there.
+const blogSlugs = fs
+  .readdirSync(path.join(__dirname, "content/blog"))
+  .filter((slug) => fs.existsSync(path.join(__dirname, "content/blog", slug, "index.md")));
+
+const nextConfig: NextConfig = {
+  compiler: {
+    styledComponents: true,
+  },
+  turbopack: {
+    root: path.resolve(__dirname),
+  },
+  async redirects() {
+    return blogSlugs.map((slug) => ({
+      source: `/blog/${slug}`,
+      destination: `/${slug}`,
+      permanent: true,
+    }));
+  },
+};
+
+export default nextConfig;

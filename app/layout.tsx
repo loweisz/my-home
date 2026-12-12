@@ -1,0 +1,51 @@
+import type { Metadata } from 'next';
+import Script from 'next/script';
+import './globals.css';
+import StyledComponentsRegistry from '@/lib/styled-registry';
+import { ThemeContextProvider } from '@/lib/ThemeContext';
+
+export const metadata: Metadata = {
+  title: {
+    template: 'Lorenz Weiß · %s',
+    default: 'Lorenz Weiß',
+  },
+  description:
+    'My Personal Portfolio, Blog and collection about software development, mostly javascript, react etc.',
+  keywords: ['frontend', 'javascript', 'react', 'blog', 'software Engineer'],
+  authors: [{ name: 'Lorenz Weiß' }],
+  metadataBase: new URL('https://www.lorenzweiss.de'),
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://www.lorenzweiss.de',
+    siteName: 'Lorenz Weiß',
+  },
+  twitter: {
+    card: 'summary',
+    creator: '@loweisz',
+  },
+};
+
+// Cloudflare Web Analytics: set the site token in the hosting env. Skipped in `next dev`, where
+// Cloudflare rejects localhost reports (CORS); a local `next build && next start` still loads it.
+const cfBeaconToken =
+  process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_CF_BEACON_TOKEN : undefined;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <StyledComponentsRegistry>
+          <ThemeContextProvider>{children}</ThemeContextProvider>
+        </StyledComponentsRegistry>
+        {cfBeaconToken && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            strategy="afterInteractive"
+            data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+          />
+        )}
+      </body>
+    </html>
+  );
+}

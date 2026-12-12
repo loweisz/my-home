@@ -1,0 +1,39 @@
+@font-face {
+  font-family: 'Mosk';
+  font-display: auto;
+  src: local('Mosk'), url('/fonts/mosk_normal.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Mosk';
+  font-display: auto;
+  src: local('Mosk'), url('/fonts/mosk_bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Mosk';
+  font-display: auto;
+  src: local('Mosk'), url('/fonts/mosk_extra_bold.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
