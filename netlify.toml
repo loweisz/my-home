@@ -1,4 +1,3 @@
-# Netlify picks up Next.js automatically (OpenNext adapter); these settings pin the rest.
 [build]
   command = "npm run build"
   publish = ".next"
@@ -6,3 +5,9 @@
 [build.environment]
   # Next.js 16 needs Node 20.9+
   NODE_VERSION = "22"
+
+# Netlify's Next.js adapter (OpenNext). Listed explicitly because this project was
+# originally set up for Gatsby and Netlify did not attach the adapter on its own,
+# which published the raw .next folder (every page a 404). Update it via npm.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
