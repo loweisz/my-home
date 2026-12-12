@@ -5,7 +5,7 @@ import Link from 'next/link';
 import styled from 'styled-components';
 import { FiCalendar, FiClock } from 'react-icons/fi';
 import { Box } from '@/styles/shared';
-import { BlogPost } from '@/lib/posts';
+import type { BlogListItem } from '@/lib/posts';
 
 const Divider = styled.div`
   flex: 1;
@@ -85,7 +85,7 @@ const Title = styled.span`
 `;
 
 // Cards alternate their tilt by position. Math.random() here rendered differently on server and client.
-export default function BlogPart({ node, index }: { node: BlogPost; index: number }) {
+export default function BlogPart({ node, index }: { node: BlogListItem; index: number }) {
   const tilt = index % 2 === 0 ? 1 : -1;
   return (
     <WrapperBG $tilt={tilt}>

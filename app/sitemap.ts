@@ -1,9 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { MetadataRoute } from 'next';
-
-const SITE_URL = 'https://www.lorenzweiss.de';
-const STATIC_ROUTES = ['/', '/blog', '/dev', '/landing', '/projects', '/newsletter'];
+import { SITE_URL } from '@/lib/site';
+const STATIC_ROUTES = ['/', '/blog', '/dev', '/landing', '/newsletter'];
 
 function getBlogSlugs(): string[] {
   const dir = path.join(process.cwd(), 'content', 'blog');

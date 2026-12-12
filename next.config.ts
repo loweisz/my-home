@@ -15,11 +15,15 @@ const nextConfig: NextConfig = {
     root: path.resolve(__dirname),
   },
   async redirects() {
-    return blogSlugs.map((slug) => ({
-      source: `/blog/${slug}`,
-      destination: `/${slug}`,
-      permanent: true,
-    }));
+    return [
+      ...blogSlugs.map((slug) => ({
+        source: `/blog/${slug}`,
+        destination: `/${slug}`,
+        permanent: true,
+      })),
+      // The projects page was always empty; temporary, so it can come back later.
+      { source: '/projects', destination: '/dev', permanent: false },
+    ];
   },
 };
 

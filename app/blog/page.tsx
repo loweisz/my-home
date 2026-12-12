@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { getAllBlogPosts } from '@/lib/posts';
+import { getBlogList } from '@/lib/posts';
 import BlogPageClient from './BlogPageClient';
 
 export const metadata: Metadata = {
@@ -8,6 +8,6 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const posts = await getAllBlogPosts();
+  const posts = await getBlogList();
   return <BlogPageClient posts={posts} />;
 }

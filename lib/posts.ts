@@ -17,7 +17,10 @@ export interface BlogPost {
   /** Where the post is served: the Gatsby URL ("/race_conditions_explained"). */
   url: string;
   title: string;
+  /** Display date as written in the front matter ("Oct 23rd, 2020"). */
   date: string;
+  /** The same date as ISO 8601 ("2020-10-23"), for metadata; undefined if it can't be parsed. */
+  isoDate?: string;
   abstract: string;
   heroImage?: string;
   index: number;
@@ -121,6 +124,12 @@ export function getBlogSlugs(): string[] {
     .filter((slug) => fs.existsSync(path.join(blogDirectory, slug, 'index.md')));
 }
 
+/** "October 28th, 2019" / "Oct 23rd, 2020" -> "2019-10-28" / "2020-10-23". */
+function toIsoDate(date: string): string | undefined {
+  const parsed = new Date(`${date.replace(/(\d+)(st|nd|rd|th)/, '$1')} UTC`);
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString().slice(0, 10);
+}
+
 async function readBlogPost(slug: string): Promise<BlogPost> {
   const fileContents = fs.readFileSync(path.join(blogDirectory, slug, 'index.md'), 'utf8');
   const { data, content } = matter(fileContents);
@@ -130,6 +139,7 @@ async function readBlogPost(slug: string): Promise<BlogPost> {
     url: `/${slug}`,
     title: data.title || '',
     date: data.date || '',
+    isoDate: data.date ? toIsoDate(data.date) : undefined,
     abstract: data.abstract || '',
     heroImage: data.heroImage ? `/images/blog/${slug}/${data.heroImage}` : undefined,
     index: data.index || 0,
@@ -141,6 +151,19 @@ async function readBlogPost(slug: string): Promise<BlogPost> {
 export async function getAllBlogPosts(): Promise<BlogPost[]> {
   const posts = await Promise.all(getBlogSlugs().map(readBlogPost));
   return posts.sort((a, b) => b.index - a.index);
+}
+
+/** A post without its body: what the blog list needs. */
+export type BlogListItem = Omit<BlogPost, 'html'>;
+
+/** All posts for the /blog list, without their HTML so the page stays small. */
+export async function getBlogList(): Promise<BlogListItem[]> {
+  const posts = await getAllBlogPosts();
+  return posts.map((post) => {
+    const item: Partial<BlogPost> = { ...post };
+    delete item.html;
+    return item as BlogListItem;
+  });
 }
 
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {

@@ -4,9 +4,9 @@ import Layout from '@/components/Layout';
 import BlogPart from '@/components/blog/BlogPart';
 import Newsletter from '@/components/newsletter/Newsletter';
 import { Wrapper, InfoStarter, TextBlock, HeaderText, TextSection, Blogs } from '@/styles/pages.sc';
-import { BlogPost } from '@/lib/posts';
+import type { BlogListItem } from '@/lib/posts';
 
-export default function BlogPageClient({ posts }: { posts: BlogPost[] }) {
+export default function BlogPageClient({ posts }: { posts: BlogListItem[] }) {
   return (
     <Layout>
       <Wrapper>
