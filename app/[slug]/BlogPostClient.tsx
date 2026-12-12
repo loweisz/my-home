@@ -32,7 +32,7 @@ const Title = styled.h1`
 `;
 
 const SubTitle = styled.span`
-  color: ${({ theme }) => theme.darkRed};
+  color: ${({ theme }) => theme.link};
   padding-bottom: 40px;
   font-size: 24px;
   line-height: 28px;
@@ -80,17 +80,35 @@ const BlogHeader = styled.header`
 `;
 
 const DataText = styled.div`
-  line-height: 25px;
+  font-size: 17px;
+  line-height: 1.7;
   color: ${({ theme }) => theme.black};
-  a { color: ${({ theme }) => theme.darkRed} !important; text-decoration: underline; font-weight: 500; }
-  h1, h2, h3 { color: ${({ theme }) => theme.black}; }
+  p, ul, ol { margin: 0 0 1.25em; }
+  li + li { margin-top: 0.4em; }
+  a {
+    color: ${({ theme }) => theme.link} !important;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    font-weight: 500;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+  h1, h2, h3 {
+    color: ${({ theme }) => theme.black};
+    font-family: Mosk, sans-serif;
+    font-weight: 900;
+    line-height: 1.25;
+    margin: 1.8em 0 0.6em;
+  }
+  h2 { font-size: 30px; }
+  h3 { font-size: 23px; }
   /* gatsby-remark-autolink-headers (isIconAfterHeader) */
   h1, h2 { scroll-margin-top: 200px; }
   .anchor.after { padding-left: 4px; visibility: hidden; color: inherit !important; text-decoration: none; }
   h1:hover .anchor, h2:hover .anchor, .anchor:focus { visibility: visible; }
   .anchor svg { vertical-align: middle; }
   blockquote {
-    margin: 0; padding: 24px; font-style: italic;
+    margin: 0 0 1.5em; padding: 24px; font-style: italic;
     background-color: ${({ theme }) => theme.darkRed}60; border-radius: 6px; position: relative;
     border-left: 4px solid ${({ theme }) => theme.red};
     > p { margin: 0; }
@@ -100,16 +118,21 @@ const DataText = styled.div`
 
   /* Inline code */
   :not(pre) > code {
-    color: ${({ theme }) => theme.darkRed};
-    background: ${({ theme }) => theme.darkRed}22;
+    color: ${({ theme }) => theme.link};
+    background: ${({ theme }) => theme.darkRed}26;
     border-radius: 0.3em;
-    padding: 0.15em 0.2em 0.05em;
+    padding: 0.1em 0.35em;
     white-space: normal;
-    font-style: italic;
+    font-family: Consolas, Menlo, Monaco, source-code-pro, Courier New, monospace;
+    font-size: 0.88em;
   }
 
   /* Code blocks (markup from lib/remark-plugins.ts, styles ported from the Gatsby site) */
+  ul, ol { padding-left: 1.4em; }
+  li::marker { color: ${({ theme }) => theme.link}; font-weight: 700; }
+  .post-media { border-radius: 10px; }
   .gatsby-highlight {
+    position: relative;
     margin-bottom: 1.75rem;
     border-radius: 10px;
     background: #1b1b1b;
@@ -122,6 +145,21 @@ const DataText = styled.div`
   .gatsby-highlight pre[class*='language-'] {
     float: left;
     min-width: 100%;
+  }
+  /* Language label in the corner of each code block (from data-language). */
+  .gatsby-highlight[data-language]:not([data-language=''])::before {
+    content: attr(data-language);
+    position: absolute;
+    top: 0;
+    right: 14px;
+    padding: 2px 8px 3px;
+    border-radius: 0 0 6px 6px;
+    background: ${({ theme }) => theme.darkRed};
+    color: #fff;
+    font: 700 11px/1.4 Consolas, Menlo, Monaco, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    z-index: 1;
   }
   code[class*='language-'],
   pre[class*='language-'] {
@@ -168,11 +206,32 @@ const DataText = styled.div`
 `;
 
 const PostNav = styled.nav`
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 24px;
-  margin-top: 32px;
-  a { color: ${({ theme }) => theme.darkRed}; text-decoration: underline; font-weight: 500; }
+  margin-top: 48px;
+  @media screen and (max-width: 800px) { grid-template-columns: 1fr; }
+`;
+
+const PostNavLink = styled(Link)<{ $align: 'start' | 'end' }>`
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 18px 22px;
+  text-align: ${({ $align }) => $align};
+  @media screen and (max-width: 800px) { text-align: start; }
+  border: 3px solid ${({ theme }) => theme.black};
+  border-radius: 10px;
+  background: ${({ theme }) => theme.red};
+  color: ${({ theme }) => theme.black} !important;
+  box-shadow: 4px 4px 0 ${({ theme }) => theme.black};
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  &:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 ${({ theme }) => theme.black}; }
+  small { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+  span { font-family: Mosk, sans-serif; font-weight: 900; font-size: 20px; line-height: 1.25; }
+  @media (prefers-reduced-motion: reduce) { transition: none; &:hover { transform: none; } }
 `;
 
 interface Props {
@@ -221,8 +280,22 @@ export default function BlogPostClient({ post, previous, next, others }: Props) 
               {parts[1] && <DataText dangerouslySetInnerHTML={{ __html: parts[1] }} />}
               <BlogFooter post={post} />
               <PostNav aria-label="More posts">
-                <span>{previous && <Link href={previous.url} rel="prev">← {previous.title}</Link>}</span>
-                <span>{next && <Link href={next.url} rel="next">{next.title} →</Link>}</span>
+                <div>
+                  {previous && (
+                    <PostNavLink href={previous.url} rel="prev" $align="start">
+                      <small>← Previous post</small>
+                      <span>{previous.title}</span>
+                    </PostNavLink>
+                  )}
+                </div>
+                <div>
+                  {next && (
+                    <PostNavLink href={next.url} rel="next" $align="end">
+                      <small>Next post →</small>
+                      <span>{next.title}</span>
+                    </PostNavLink>
+                  )}
+                </div>
               </PostNav>
               <ContinueReading posts={others} />
             </article>

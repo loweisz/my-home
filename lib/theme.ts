@@ -8,6 +8,8 @@ export const lightTheme = {
   grey: '#DFE0DF',
   darkGrey: '#666666',
   background: '#c3d7ee',
+  /** Text links and accents on the page background (4.5:1 contrast or more). */
+  link: '#8a3f46',
 };
 
 export const darkTheme = {
@@ -20,6 +22,7 @@ export const darkTheme = {
   grey: '#9f9f9f',
   darkGrey: '#ccc',
   background: '#3f4963',
+  link: '#f5b3b5',
 };
 
 export type Theme = typeof lightTheme;

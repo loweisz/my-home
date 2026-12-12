@@ -10,10 +10,12 @@ const Wrapper = styled.div`
   margin-top: 48px;
 `;
 
-const Title = styled.h1`
+const Title = styled.h2`
   margin: 0 0 8px;
+  font-family: Mosk, sans-serif;
+  font-weight: 900;
   font-size: 32px;
-  color: ${({ theme }) => theme.darkRed};
+  color: ${({ theme }) => theme.black};
 `;
 
 const ArticleLinks = styled.div`
@@ -33,7 +35,11 @@ const ArticleBox = styled.div`
   overflow: hidden;
   border: 4px solid ${({ theme }) => theme.black};
   background: ${({ theme }) => theme.white};
-  a { cursor: pointer; color: ${({ theme }) => theme.black}; text-decoration: none; }
+  box-shadow: 6px 6px 0 ${({ theme }) => theme.black};
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  &:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 ${({ theme }) => theme.black}; }
+  @media (prefers-reduced-motion: reduce) { transition: none; &:hover { transform: none; } }
+  a { cursor: pointer; color: ${({ theme }) => theme.black} !important; text-decoration: none !important; }
 `;
 
 const ImageWrapper = styled.div`
@@ -46,9 +52,12 @@ const ArticleContent = styled.div`
   padding: 25px;
 `;
 
-const LinkTitle = styled.h2`
+const LinkTitle = styled.h3`
   margin: 0 0 12px;
-  text-decoration: underline;
+  font-family: Mosk, sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1.25;
 `;
 
 function ArticleElement({ article }: { article?: PostSummary }) {

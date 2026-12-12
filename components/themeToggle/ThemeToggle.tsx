@@ -42,8 +42,9 @@ const ThemeButton = styled.button`
   color: ${({ theme }) => theme.white};
   cursor: pointer;
   overflow: hidden;
-  &:focus {
-    outline: none;
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.link};
+    outline-offset: 3px;
   }
   @media screen and (max-width: 800px) {
     bottom: 22px;

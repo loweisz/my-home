@@ -13,8 +13,10 @@ export const InfoTabBar = styled.div`
 
 export const TabSection = styled.div`
   width: 100%;
-  background: ${({ theme }) => theme.white};
-  opacity: 0.9;
+  /* Translucent background (not opacity) so the labels stay crisp and text behind is blurred. */
+  background: color-mix(in srgb, ${({ theme }) => theme.white} 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   @media screen and (max-width: 800px) {
     display: none;
   }

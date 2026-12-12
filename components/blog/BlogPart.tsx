@@ -41,7 +41,8 @@ const Abstract = styled.div`
   margin-top: 12px;
   font-size: 18px;
   line-height: 24px;
-  color: ${({ theme }) => theme.white};
+  color: ${({ theme }) => theme.black};
+  opacity: 0.85;
 `;
 
 const BlogBox = styled.div`
