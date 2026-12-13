@@ -2,11 +2,13 @@
 
 import { TabSection, InfoTabBar } from './tabs.sc';
 import Tab from './Tab';
+import { TATTOO_URL } from '@/lib/links';
 
 const routes = [
   { url: '/landing', name: 'Hello' },
   { url: '/dev', name: 'About' },
   { url: '/blog', name: 'Blog' },
+  { url: TATTOO_URL, name: 'Tattoos', external: true },
 ];
 
 interface TabsProps {

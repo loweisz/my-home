@@ -65,3 +65,27 @@ export const TabElement = styled.div`
   background-color: transparent;
   transition: all 600ms ease;
 `;
+
+/** The ↗ after an external tab: says "this leaves the site". */
+export const ExternalIcon = styled.span`
+  display: inline-flex;
+  margin-left: 2px;
+  font-size: 0.75em;
+  z-index: 2;
+  && svg {
+    color: ${({ theme }) => theme.link};
+    stroke-width: 3;
+  }
+`;
+
+export const VisuallyHidden = styled.span`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+`;

@@ -3,7 +3,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+import { FiArrowUpRight } from 'react-icons/fi';
+import { TATTOO_URL } from '@/lib/links';
 import styled, { keyframes, css } from 'styled-components';
+import { ExternalIcon, VisuallyHidden } from '../tabs/tabs.sc';
 
 const jumpIn = keyframes`
   0% { transform: scale(0); }
@@ -134,6 +137,13 @@ export default function BubbleBurgerMenu() {
           <Link href="/landing"><span>Hello</span></Link>
           <Link href="/dev"><span>About</span></Link>
           <Link href="/blog"><span>Blog</span></Link>
+          <a href={TATTOO_URL} target="_blank" rel="noopener">
+            <span>Tattoos</span>
+            <ExternalIcon aria-hidden>
+              <FiArrowUpRight />
+            </ExternalIcon>
+            <VisuallyHidden> (opens in a new tab)</VisuallyHidden>
+          </a>
         </SubMenu>
       )}
       <Bubble $selected={selected} onClick={() => setSelected((s) => !s)}>

@@ -3,11 +3,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import styled, { useTheme } from 'styled-components';
-import { FiArrowRight, FiBookOpen, FiGithub, FiStar, FiUser } from 'react-icons/fi';
+import { FiArrowRight, FiArrowUpRight, FiBookOpen, FiGithub, FiPenTool, FiStar, FiUser } from 'react-icons/fi';
 import Annotation from '@/components/Annotation';
 import Layout from '@/components/Layout';
 import { Wrapper, InfoStarter, imageFadeIn } from '@/styles/pages.sc';
 import useDelayedAnimation from '@/hooks/useDelayedAnimation';
+import { TATTOO_URL } from '@/lib/links';
 
 const EMAIL = 'mailto:lorenz.weis@gmail.com?subject=Hi%20Lorenz';
 const GITHUB = 'https://github.com/loweisz';
@@ -153,6 +154,83 @@ const Card = styled(Link)`
   span { font-size: 15px; line-height: 1.45; opacity: 0.8; }
 `;
 
+/** The other side of me: a wide, inverted banner under the cards that leads to the tattoo gallery. */
+const TattooBanner = styled.a`
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 40px;
+  padding: 28px 32px;
+  border: 3px solid ${({ theme }) => theme.black};
+  border-radius: 16px;
+  background: ${({ theme }) => theme.black};
+  box-shadow: 6px 6px 0 ${({ theme }) => theme.red};
+  color: ${({ theme }) => theme.white};
+  text-decoration: none;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  &:hover {
+    transform: translate(-2px, -2px) rotate(-0.5deg);
+    box-shadow: 8px 8px 0 ${({ theme }) => theme.red};
+  }
+  &:focus-visible {
+    outline: 3px dashed ${({ theme }) => theme.black};
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover { transform: none; }
+  }
+  @media screen and (max-width: 700px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 20px;
+  }
+`;
+
+const TattooIcon = styled.span`
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: ${({ theme }) => theme.red};
+  color: ${({ theme }) => theme.black};
+  font-size: 30px;
+  transform: rotate(-12deg);
+`;
+
+const TattooText = styled.span`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  strong {
+    font-family: Mosk, sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 1.15;
+  }
+  @media screen and (max-width: 700px) { strong { font-size: 24px; } }
+`;
+
+const TattooCta = styled.span`
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 50px;
+  background: ${({ theme }) => theme.white};
+  color: ${({ theme }) => theme.black};
+  font-family: Mosk, sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  white-space: nowrap;
+`;
+
 interface Props {
   job: { title: string; company: string; location: string } | null;
   popular: { title: string; url: string } | null;
@@ -235,6 +313,18 @@ export default function LandingPageClient({ job, popular }: Props) {
                 </li>
               </Cards>
             </NextSteps>
+
+            <TattooBanner href={TATTOO_URL} target="_blank" rel="noopener">
+              <TattooIcon aria-hidden>
+                <FiPenTool />
+              </TattooIcon>
+              <TattooText>
+                <strong>Away from the keyboard, I tattoo.</strong>
+              </TattooText>
+              <TattooCta>
+                See my tattoos <FiArrowUpRight aria-hidden />
+              </TattooCta>
+            </TattooBanner>
           </Page>
         </InfoStarter>
       </Wrapper>
