@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       })),
       // The projects page was always empty; temporary, so it can come back later.
       { source: '/projects', destination: '/dev', permanent: false },
+      // The newsletter was dropped; send old links to the blog.
+      { source: '/newsletter', destination: '/blog', permanent: true },
     ];
   },
 };

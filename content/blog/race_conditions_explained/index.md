@@ -4,6 +4,7 @@ date: 'May 4th, 2020'
 abstract: 'Have you every heard about race conditions? What are they and why are they so dangerous? Here are some real life examples using asynchronous javascript'
 heroImage: 'race.jpeg'
 index: 4
+tags: ['JavaScript']
 ---
 
 When you write code, you have probably stumbled upon the term "race conditions" at some point, and every time this word appears, you and every developer should be afraid and do everything possible to avoid having them their code base. But why is it like that? And what exactly are those race conditions?
@@ -86,8 +87,6 @@ async function mutateB() {
 It looks very simple. To avoid "mutateB" overtaking "mutateA" in the race, we only put a few weights on it and delayed the state update by 1 second.
 
 Well, this could solve another 0.5% of the cases that could occur, but even if we ignored the unnecessary 1 second delay, which is basically hell when it comes to user experience, the problem is actually not gone, it's just a little bit more minimized.
-
-NEWSLETTER
 
 ### One way of fixing it
 

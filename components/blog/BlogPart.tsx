@@ -3,15 +3,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import styled from 'styled-components';
-import { FiCalendar, FiClock } from 'react-icons/fi';
+import { FiClock } from 'react-icons/fi';
 import { Box } from '@/styles/shared';
 import type { BlogListItem } from '@/lib/posts';
-
-const Divider = styled.div`
-  flex: 1;
-  margin: 10px 20px;
-  border-bottom: 1px solid ${({ theme }) => theme.black};
-`;
+import { TagList, Tag } from './Tags';
 
 const ImagePreview = styled.div`
   height: 200px;
@@ -78,11 +73,16 @@ const TextSection = styled.div`
   flex-direction: column;
 `;
 
-const Title = styled.span`
-  font-size: 32px;
+const Title = styled.h3`
+  margin: 0;
+  font-size: 28px;
   font-family: Mosk, sans-serif;
   font-weight: 900;
   line-height: 1.2;
+`;
+
+const CardTags = styled(TagList)`
+  margin-bottom: 12px;
 `;
 
 // Cards alternate their tilt by position. Math.random() here rendered differently on server and client.
@@ -99,7 +99,7 @@ export default function BlogPart({ node, index }: { node: BlogListItem; index: n
                 <ImagePreview>
                   <Image
                     src={node.heroImage}
-                    alt={node.title}
+                    alt=""
                     fill
                     sizes="(max-width: 800px) 100vw, 400px"
                     loading={index < 3 ? 'eager' : 'lazy'}
@@ -107,17 +107,17 @@ export default function BlogPart({ node, index }: { node: BlogListItem; index: n
                   />
                 </ImagePreview>
               )}
+              {node.tags.length > 0 && (
+                <CardTags>
+                  {node.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}
+                </CardTags>
+              )}
               <Title>{node.title}</Title>
               <Abstract>{node.abstract}</Abstract>
               <AdditionalInfo>
                 <DateEl>
-                  <FiCalendar />
-                  <span>{node.date}</span>
-                </DateEl>
-                <Divider />
-                <DateEl>
                   <FiClock />
-                  <span>{node.timeToRead} min</span>
+                  <span>{node.timeToRead} min read</span>
                 </DateEl>
               </AdditionalInfo>
             </TextSection>

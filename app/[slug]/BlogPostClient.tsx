@@ -5,8 +5,7 @@ import Layout from '@/components/Layout';
 import { InfoStarter } from '@/styles/pages.sc';
 import ShareWidget from '@/components/shareWidget/ShareWidget';
 import BlogFooter from '@/components/blogFooter/BlogFooter';
-import Newsletter from '@/components/newsletter/Newsletter';
-import { FiCalendar, FiClock } from 'react-icons/fi';
+import { FiClock } from 'react-icons/fi';
 import styled from 'styled-components';
 import Link from 'next/link';
 import ContinueReading from '@/components/continueReading/ContinueReading';
@@ -242,8 +241,6 @@ interface Props {
 }
 
 export default function BlogPostClient({ post, previous, next, others }: Props) {
-  const parts = post.html.split('NEWSLETTER');
-
   return (
     <Layout fixed={false}>
       <InfoStarter>
@@ -256,10 +253,7 @@ export default function BlogPostClient({ post, previous, next, others }: Props) 
                 <SubTitle>{post.abstract}</SubTitle>
                 <Info>
                   <div>
-                    <FiCalendar /> <span>{post.date}</span>
-                  </div>
-                  <div>
-                    <FiClock /> <span>{post.timeToRead}min</span>
+                    <FiClock /> <span>{post.timeToRead} min read</span>
                   </div>
                 </Info>
               </BlogHeader>
@@ -275,9 +269,7 @@ export default function BlogPostClient({ post, previous, next, others }: Props) 
                   />
                 </HeroImage>
               )}
-              <DataText dangerouslySetInnerHTML={{ __html: parts[0] }} />
-              <Newsletter />
-              {parts[1] && <DataText dangerouslySetInnerHTML={{ __html: parts[1] }} />}
+              <DataText dangerouslySetInnerHTML={{ __html: post.html }} />
               <BlogFooter post={post} />
               <PostNav aria-label="More posts">
                 <div>

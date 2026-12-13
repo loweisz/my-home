@@ -64,6 +64,7 @@ export default async function BlogPostPage({ params }: Props) {
     ...(post.isoDate ? { datePublished: post.isoDate } : {}),
     ...(post.heroImage ? { image: `${SITE_URL}${post.heroImage}` } : {}),
     timeRequired: `PT${post.timeToRead}M`,
+    ...(post.tags.length ? { keywords: post.tags.join(', ') } : {}),
     inLanguage: 'en',
     author: { '@id': PERSON_ID, name: person.name, url: person.url },
     publisher: { '@id': PERSON_ID },

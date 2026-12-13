@@ -4,6 +4,7 @@ date: 'June 22nd, 2020'
 abstract: 'Speed up your day to day work with an easy way of creating components with plopJS'
 heroImage: 'popcorn.jpg'
 index: 6
+tags: ['React', 'Tooling']
 ---
 
 ### Save time creating components
@@ -69,8 +70,6 @@ MyComponent
 In addition we have in our `src` folder a global `index.js` file which exports all the components from one place.
 
 In the end, to create a component, our script should generate these five files and add one line to the global `index.js`, exporting this component.
-
-NEWSLETTER
 
 ### Adding PlopJs to your project
 

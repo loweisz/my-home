@@ -4,6 +4,7 @@ date: 'Oct 23rd, 2020'
 abstract: 'There are a lot of http headers, most of them are quite simple, but there are also some powerful ones you probably have never heard of.'
 heroImage: 'heads.jpg'
 index: 8
+tags: ['Web']
 ---
 
 ## Hello Http (headers)
@@ -140,8 +141,6 @@ Vary: <header>
 ```
 
 Just enter the header, the server must check before deciding which resource to send.
-
-NEWSLETTER
 
 ##[Content-Disposition](https://developer.mozilla.org/de/docs/Web/HTTP/Headers/Content-Disposition)
 

@@ -4,6 +4,7 @@ date: 'July 15th, 2020'
 abstract: 'In the life of a software developer, the most valuable resource you have is experience, but what exactly is experience and how can you evaluate it?'
 heroImage: 'typewriter.jpeg'
 index: 7
+tags: ['Career']
 ---
 
 ## Experience
@@ -68,8 +69,6 @@ We all know it, the work as a software developer usually includes working with o
 
 Let's imagine that someone works in a team with rather fewer people and the fluctuation is quite low, which means that everyone works together for years. Is this experience they all have easily transferable to other teams? Or is this experience really linked to the specific company or team?
 Wouldn't someone who has worked with several different teams or companies of different sizes at the same time be more experienced in this respect?
-
-NEWSLETTER
 
 #### Getting insights
 

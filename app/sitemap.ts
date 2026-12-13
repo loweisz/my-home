@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
-const STATIC_ROUTES = ['/', '/blog', '/dev', '/landing', '/newsletter'];
+const STATIC_ROUTES = ['/', '/blog', '/dev', '/landing'];
 
 function getBlogSlugs(): string[] {
   const dir = path.join(process.cwd(), 'content', 'blog');

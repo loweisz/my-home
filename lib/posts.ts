@@ -26,6 +26,10 @@ export interface BlogPost {
   index: number;
   html: string;
   timeToRead: number;
+  /** Topics from the front matter ("React", "Career"); empty if none. */
+  tags: string[];
+  /** `featured: true` in the front matter: shown as the big card on /blog. */
+  featured: boolean;
 }
 
 export interface ExperiencePost {
@@ -145,6 +149,8 @@ async function readBlogPost(slug: string): Promise<BlogPost> {
     index: data.index || 0,
     html: await markdownToHtml(content, slug),
     timeToRead: estimateReadTime(content),
+    tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+    featured: data.featured === true,
   };
 }
 

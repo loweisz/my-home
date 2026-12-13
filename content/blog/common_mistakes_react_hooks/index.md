@@ -1,9 +1,11 @@
 ---
-title: 'Five common mistakes writing react components (with hooks) in 2020'
+title: 'Five common mistakes writing react components (with hooks)'
 date: 'May 23rd, 2020'
 abstract: 'The most common mistakes I found while writing react components, why they are mistakes and how to avoid or fix them.'
 heroImage: 'fish.jpg'
 index: 3
+tags: ['React']
+featured: true
 ---
 
 ## React as a framework
@@ -81,8 +83,6 @@ function ClickButton(props) {
   );
 }
 ```
-
-NEWSLETTER
 
 ## 2. Using router.push instead of a link
 
